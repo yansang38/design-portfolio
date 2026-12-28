@@ -9,33 +9,41 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="设计作品">
 <meta property="og:description" content="我做界面，也做品牌与包装。这里收录了诊易捷、浙茶官网、ANLE 香薰等设计作品。">
-<meta property="og:image" content="media/cover-clinic.webp">
+<meta property="og:image" content="https://yansang38.github.io/design-portfolio/media/cover-anle.webp">
 <link rel="icon" href="media/tex-type.webp">
-<link rel="stylesheet" href="style.css">
-<script defer src="site.js"></script>
-<script defer src="motion.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="profile.js?v=2"></script>
+<script defer src="site.js?v=2"></script>
+<script defer src="motion.js?v=2"></script>
 </head>
 <body id="top" class="home">
 <a href="#main" class="skip">跳到主要内容</a>
-<nav class="nav" aria-label="主导航"><a href="#top">首页</a><div><a href="#works">作品</a><a href="#about">关于</a></div></nav>
+
+<nav class="controls" aria-label="主导航">
+  <a class="corner brand" href="index.html">设计作品</a>
+  <button class="corner info" type="button" aria-haspopup="dialog" aria-controls="about" aria-expanded="false">关于我</button>
+  <div class="corner views"><a href="index.html" aria-current="page">精选</a><span aria-hidden="true">/</span><a href="works.html">全部</a></div>
+  <button class="corner action" id="share" type="button">分享</button>
+</nav>
+<dialog id="about" aria-label="关于我">
+  <canvas aria-hidden="true"></canvas>
+  <button class="corner info" type="button" autofocus>关闭</button>
+  <div class="bio">
+    <p>我做界面和视觉设计。做诊易捷时，我会想，第一次用它的人，能不能一眼找到挂号入口。</p>
+    <p>做包装时，我把同样的问题放到纸盒上。拿起盒子，第一眼看见什么，翻到背面，又能读到什么。</p>
+    <nav aria-label="按类别查看作品"><a href="works.html?category=1">界面</a><a href="works.html?category=2">品牌与包装</a><a href="works.html?category=3">平面</a><a href="works.html?category=4">字体与图标</a></nav>
+  </div>
+</dialog>
 <main id="main">
 
-<section class="stage" aria-label="设计作品">
-  <div class="pin">
-    <div class="intro"><h1>设计作品</h1><p>我做界面，也做品牌与包装。</p></div>
-    <div class="still" aria-hidden="true"><img src="media/tex-clinic.webp" width="768" height="768" alt="" loading="eager" decoding="async" class="sheet s0"><img src="media/tex-serum.webp" width="768" height="768" alt="" loading="eager" decoding="async" class="sheet s1"><img src="media/tex-anle.webp" width="768" height="512" alt="" loading="eager" decoding="async" class="sheet s2"><img src="media/tex-tea.webp" width="768" height="576" alt="" loading="eager" decoding="async" class="sheet s3"><img src="media/tex-poster-12.webp" width="416" height="901" alt="" loading="eager" decoding="async" class="sheet s4"></div>
-    <div id="scene" aria-hidden="true"></div>
-  </div>
+<h1 class="sr">精选设计作品</h1>
+<section id="works" aria-label="精选作品" aria-roledescription="轮播图">
+  <canvas id="floor" aria-hidden="true"></canvas>
+  <canvas id="ribbon" aria-hidden="true"></canvas>
+  <div class="track"><a class="slide clinic" data-src="media/clinic-8.webp" href="clinic.html"><img src="media/clinic-16.webp" width="2000" height="1335" alt="蓝白色的诊易捷手机界面阵列" loading="eager" decoding="async" ><span class="name">诊易捷</span><span class="go"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg></span></a><a class="slide anle" data-src="media/anle-28.webp" href="anle.html"><img src="media/cover-anle.webp" width="1500" height="1000" alt="硬光下的黑色香薰罐、白蜡与枯木" loading="eager" decoding="async" ><span class="name">ANLE 香薰</span><span class="go"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg></span></a><a class="slide tea" data-src="media/tea-desktop-2-01.webp" href="tea.html"><img src="media/cover-tea.webp" width="1242" height="932" alt="茶字与起伏的绿色茶田" loading="eager" decoding="async" ><span class="name">浙茶官网</span><span class="go"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg></span></a><a class="slide serum" data-src="media/serum-3.webp" href="serum.html"><img src="media/serum-2.webp" width="2000" height="1500" alt="浅绿色的 SIGEOI 精华纸盒与悬浮的白色球体" loading="eager" decoding="async" ><span class="name">熊果苷精华包装</span><span class="go"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg></span></a><a class="slide cake" data-src="media/cake-2.webp" href="cake.html"><img src="media/cake-1.webp" width="2000" height="1335" alt="折起的夏日限定蛋糕宣传页" loading="eager" decoding="async" ><span class="name">蛋糕三折页</span><span class="go"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg></span></a></div>
 </section>
-<section id="works" class="grid selected" tabindex="-1" aria-label="精选作品"><a class="card clinic" data-category="1" href="clinic.html"><span class="frame"><img src="media/cover-clinic.webp" width="1440" height="1440" alt="蓝白色的诊易捷手机界面阵列" loading="eager" decoding="async" ></span><span class="caption">诊易捷</span></a><a class="card serum" data-category="2" href="serum.html"><span class="frame"><img src="media/cover-serum.webp" width="1440" height="1440" alt="浅绿色的 SIGEOI 精华纸盒与悬浮的白色球体" loading="eager" decoding="async" ></span><span class="caption">熊果苷精华包装</span></a><a class="card anle" data-category="2" href="anle.html"><span class="frame"><img src="media/cover-anle.webp" width="1500" height="1000" alt="硬光下的黑色香薰罐、白蜡与枯木" loading="lazy" decoding="async" ></span><span class="caption">ANLE 香薰</span></a><a class="card tea" data-category="1" href="tea.html"><span class="frame"><img src="media/cover-tea.webp" width="1242" height="932" alt="茶字与起伏的绿色茶田" loading="lazy" decoding="async" ></span><span class="caption">浙茶官网</span></a><a class="card cake" data-category="3" href="cake.html"><span class="frame"><img src="media/cover-cake.webp" width="1440" height="1080" alt="折起的夏日限定蛋糕宣传页" loading="lazy" decoding="async" ></span><span class="caption">蛋糕三折页</span></a></section>
-<div class="see-all"><a href="works.html">全部作品 ↗</a></div>
-<section id="about" class="split" tabindex="-1">
-  <h2>关于我</h2>
-  <div class="bio"><p>我做界面和视觉设计。做诊易捷时，我会想，第一次用它的人，能不能一眼找到挂号入口。</p>
-  <p>做包装时，我把同样的问题放到纸盒上。拿起盒子，第一眼看见什么，翻到背面，又能读到什么。</p>
-  <div class="glyphs"><img src="media/about-8.webp" width="800" height="1000" alt="纵向排列的黑色字形" loading="lazy" decoding="async" ><img src="media/about-4.webp" width="800" height="571" alt="似水流年的横向字形" loading="lazy" decoding="async" ></div></div>
-</section>
-<footer><a href="#top">回到顶部</a></footer>
+<p class="sr" role="status" id="current"></p>
+<dialog id="copy"><label>作品集网址<input type="url" readonly></label><button>关闭</button></dialog>
 </main>
 
 </body>

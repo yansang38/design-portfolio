@@ -10,7 +10,7 @@ from urllib.parse import unquote, urlsplit
 
 
 SITE = Path(__file__).resolve().parents[1]
-FEATURED = ["clinic", "serum", "anle", "tea", "cake"]
+FEATURED = ["clinic", "anle", "tea", "serum", "cake"]
 SERIES = {"posters": 17, "fonts": 10, "icons": 3}
 PROJECTS = [*FEATURED, "twg", "cocon", *SERIES]
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())

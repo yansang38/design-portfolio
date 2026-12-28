@@ -9,19 +9,36 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="全部作品 · 设计作品">
 <meta property="og:description" content="我做界面，也做品牌与包装。这里收录了诊易捷、浙茶官网、ANLE 香薰等设计作品。">
-<meta property="og:image" content="media/cover-clinic.webp">
+<meta property="og:image" content="https://yansang38.github.io/design-portfolio/media/cover-anle.webp">
 <link rel="icon" href="media/tex-type.webp">
-<link rel="stylesheet" href="style.css">
-<script defer src="site.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="profile.js?v=2"></script>
+<script defer src="site.js?v=2"></script>
 
 </head>
 <body id="top" class="archive">
 <a href="#main" class="skip">跳到主要内容</a>
-<nav class="nav" aria-label="主导航"><a href="index.html#top">首页</a><div><a href="index.html#works">作品</a><a href="index.html#about">关于</a></div></nav>
+
+<nav class="controls" aria-label="主导航">
+  <a class="corner brand" href="index.html">设计作品</a>
+  <button class="corner info" type="button" aria-haspopup="dialog" aria-controls="about" aria-expanded="false">关于我</button>
+  <div class="corner views"><a href="index.html">精选</a><span aria-hidden="true">/</span><a href="works.html" aria-current="page">全部</a></div>
+  <button class="corner action" id="filter" type="button" aria-controls="categories" aria-expanded="false">分类</button>
+</nav>
+<dialog id="about" aria-label="关于我">
+  <canvas aria-hidden="true"></canvas>
+  <button class="corner info" type="button" autofocus>关闭</button>
+  <div class="bio">
+    <p>我做界面和视觉设计。做诊易捷时，我会想，第一次用它的人，能不能一眼找到挂号入口。</p>
+    <p>做包装时，我把同样的问题放到纸盒上。拿起盒子，第一眼看见什么，翻到背面，又能读到什么。</p>
+    <nav aria-label="按类别查看作品"><a href="works.html?category=1">界面</a><a href="works.html?category=2">品牌与包装</a><a href="works.html?category=3">平面</a><a href="works.html?category=4">字体与图标</a></nav>
+  </div>
+</dialog>
 <main id="main">
-<header class="split listing"><h1>全部作品</h1><div class="filters" role="group" aria-label="按分类筛选"><button data-filter="0" aria-pressed="true">全部</button><button data-filter="1" aria-pressed="false">界面</button><button data-filter="2" aria-pressed="false">品牌与包装</button><button data-filter="3" aria-pressed="false">平面</button><button data-filter="4" aria-pressed="false">字体与图标</button></div></header>
-<section class="grid collection" aria-label="所有项目"><a class="card clinic" data-category="1" href="clinic.html"><span class="frame"><img src="media/cover-clinic.webp" width="1440" height="1440" alt="蓝白色的诊易捷手机界面阵列" loading="eager" decoding="async" ></span><span class="caption">诊易捷</span></a><a class="card serum" data-category="2" href="serum.html"><span class="frame"><img src="media/cover-serum.webp" width="1440" height="1440" alt="浅绿色的 SIGEOI 精华纸盒与悬浮的白色球体" loading="eager" decoding="async" ></span><span class="caption">熊果苷精华包装</span></a><a class="card anle" data-category="2" href="anle.html"><span class="frame"><img src="media/cover-anle.webp" width="1500" height="1000" alt="硬光下的黑色香薰罐、白蜡与枯木" loading="lazy" decoding="async" ></span><span class="caption">ANLE 香薰</span></a><a class="card tea" data-category="1" href="tea.html"><span class="frame"><img src="media/cover-tea.webp" width="1242" height="932" alt="茶字与起伏的绿色茶田" loading="lazy" decoding="async" ></span><span class="caption">浙茶官网</span></a><a class="card cake" data-category="3" href="cake.html"><span class="frame"><img src="media/cover-cake.webp" width="1440" height="1080" alt="折起的夏日限定蛋糕宣传页" loading="lazy" decoding="async" ></span><span class="caption">蛋糕三折页</span></a><a class="card twg" data-category="2" href="twg.html"><span class="frame"><img src="media/cover-twg.webp" width="1440" height="1080" alt="白色的 TWG 纸盒与黑色植物剪影" loading="lazy" decoding="async" ></span><span class="caption">护手霜包装</span></a><a class="card cocon" data-category="3" href="cocon.html"><span class="frame"><img src="media/cover-cocon.webp" width="756" height="700" alt="白色精华瓶、花朵与米色光影" loading="lazy" decoding="async" ></span><span class="caption">COCON 精华详情页</span></a><a class="card posters" data-category="3" href="posters.html"><span class="frame"><img src="media/cover-posters.webp" width="1440" height="1080" alt="柠檬与草莓果汁系列海报" loading="lazy" decoding="async" ></span><span class="caption">海报设计</span></a><a class="card fonts" data-category="4" href="fonts.html"><span class="frame"><img src="media/cover-fonts.webp" width="1440" height="1080" alt="决胜时刻的黑白字形" loading="lazy" decoding="async" ></span><span class="caption">字体设计</span></a><a class="card icons" data-category="4" href="icons.html"><span class="frame"><img src="media/cover-icons.webp" width="1440" height="1080" alt="由不同色块构成的界面图标" loading="lazy" decoding="async" ></span><span class="caption">图标设计</span></a></section>
-<footer><a href="#top">回到顶部</a></footer>
+<h1 class="sr">全部作品</h1>
+<nav class="collection" aria-label="所有项目"><a class="card" data-category="1" data-src="media/cover-clinic.webp" href="clinic.html">诊易捷</a><a class="card" data-category="2" data-src="media/cover-serum.webp" href="serum.html">熊果苷精华包装</a><a class="card" data-category="2" data-src="media/cover-anle.webp" href="anle.html">ANLE 香薰</a><a class="card" data-category="1" data-src="media/cover-tea.webp" href="tea.html">浙茶官网</a><a class="card" data-category="3" data-src="media/cover-cake.webp" href="cake.html">蛋糕三折页</a><a class="card" data-category="2" data-src="media/cover-twg.webp" href="twg.html">护手霜包装</a><a class="card" data-category="3" data-src="media/cover-cocon.webp" href="cocon.html">COCON 精华详情页</a><a class="card" data-category="3" data-src="media/cover-posters.webp" href="posters.html">海报设计</a><a class="card" data-category="4" data-src="media/cover-fonts.webp" href="fonts.html">字体设计</a><a class="card" data-category="4" data-src="media/cover-icons.webp" href="icons.html">图标设计</a></nav>
+<div class="filters" id="categories" role="group" aria-label="按分类筛选" hidden><button data-filter="0" aria-pressed="true">全部</button><button data-filter="1" aria-pressed="false">界面</button><button data-filter="2" aria-pressed="false">品牌与包装</button><button data-filter="3" aria-pressed="false">平面</button><button data-filter="4" aria-pressed="false">字体与图标</button></div>
+<div class="preview" aria-hidden="true"></div>
 </main>
 
 </body>

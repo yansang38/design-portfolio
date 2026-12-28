@@ -18,7 +18,7 @@ for name, items in originals.items():
 for file,(source,w,h) in special.items():
     images[file[:-5]] = [dict(file=file,width=w,height=h)]
 
-# 顺序也决定详情页前后导航。首页只取前五项。
+# 首页与索引共用的十件作品。
 cats = ['全部','界面','品牌与包装','平面','字体与图标']
 projects = {
     'clinic': ('诊易捷',1,'蓝白色的诊易捷手机界面阵列','挂号、问诊和购药都放在首页。常用入口配上图形和中文名称，方便不同年龄的人辨认。'),
@@ -52,19 +52,46 @@ def photo(key, alt, first=False, cls=''):
     content=''.join(img(part,alt if i==0 else '',first and i==0) for i,part in enumerate(parts))
     return f'<button class="zoom {cls}" aria-label="放大{alt}" type="button">{content}</button>'
 
-def card(key):
-    title,cat,alt,_=projects[key]
-    content=img(images['cover-'+key][0],alt,ids.index(key)<2)
-    return f'<a class="card {key}" data-category="{cat}" href="{key}.html"><span class="frame">{content}</span><span class="caption">{title}</span></a>'
+# 大图沿曲面依次排列。方形、长图和全幅摄影分别选用适合横向画幅的原稿。
+featured = ['clinic', 'anle', 'tea', 'serum', 'cake']
+sources = {
+    'clinic': ('clinic-16','clinic-8'), 'anle': ('cover-anle','anle-28'),
+    'tea': ('cover-tea','tea-desktop-2'), 'serum': ('serum-2','serum-3'),
+    'cake': ('cake-1','cake-2')
+}
+years = {'clinic':'2026', 'tea':'2025', 'cake':'2025', 'cocon':'2025', 'serum':'2025'}
+arrow = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg>'
+
+def controls(home):
+    cur = ' aria-current="page"'
+    action = ('<button class="corner action" id="share" type="button">分享</button>' if home else
+              '<button class="corner action" id="filter" type="button" aria-controls="categories" aria-expanded="false">分类</button>')
+    links=''.join(f'<a href="works.html?category={i}">{c}</a>' for i,c in enumerate(cats) if i)
+    return f"""
+<nav class="controls" aria-label="主导航">
+  <a class="corner brand" href="index.html">设计作品</a>
+  <button class="corner info" type="button" aria-haspopup="dialog" aria-controls="about" aria-expanded="false">关于我</button>
+  <div class="corner views"><a href="index.html"{cur if home else ''}>精选</a><span aria-hidden="true">/</span><a href="works.html"{cur if not home else ''}>全部</a></div>
+  {action}
+</nav>
+<dialog id="about" aria-label="关于我">
+  <canvas aria-hidden="true"></canvas>
+  <button class="corner info" type="button" autofocus>关闭</button>
+  <div class="bio">
+    <p>我做界面和视觉设计。做诊易捷时，我会想，第一次用它的人，能不能一眼找到挂号入口。</p>
+    <p>做包装时，我把同样的问题放到纸盒上。拿起盒子，第一眼看见什么，翻到背面，又能读到什么。</p>
+    <nav aria-label="按类别查看作品">{links}</nav>
+  </div>
+</dialog>"""
 
 def render(key,body):
     home=key=='index'
     detail=key in projects
-    ref='' if home else 'index.html'
     title=(projects[key][0]+' · ' if detail else '全部作品 · ' if not home else '')+'设计作品'
     description=projects[key][3] if detail else '我做界面，也做品牌与包装。这里收录了诊易捷、浙茶官网、ANLE 香薰等设计作品。'
-    share='cover-'+(key if detail else 'clinic')+'.webp'
-    js='<script defer src="motion.js"></script>' if home else ''
+    share='cover-'+(key if detail else 'anle')+'.webp'
+    js='<script defer src="motion.js?v=2"></script>' if home else ''
+    glass='<script defer src="profile.js?v=2"></script>' if not detail else ''
     lightbox="""<dialog id="viewer" aria-label="作品大图">
     <div class="view-bar"><button data-dir="-1">上一张</button><button id="size">放大</button><button data-dir="1">下一张</button><button id="close">关闭</button></div>
     <div class="view-scroll"><div id="picture"></div></div>
@@ -80,15 +107,16 @@ def render(key,body):
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
-<meta property="og:image" content="media/{share}">
+<meta property="og:image" content="https://yansang38.github.io/design-portfolio/media/{share}">
 <link rel="icon" href="media/tex-type.webp">
-<link rel="stylesheet" href="style.css">
-<script defer src="site.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+{glass}
+<script defer src="site.js?v=2"></script>
 {js}
 </head>
 <body id="top" class="{'home' if home else 'detail' if detail else 'archive'}">
 <a href="#main" class="skip">跳到主要内容</a>
-<nav class="nav" aria-label="主导航"><a href="{ref}#top">首页</a><div><a href="{ref}#works">作品</a><a href="{ref}#about">关于</a></div></nav>
+{'' if detail else controls(home)}
 <main id="main">
 {body}
 </main>
@@ -96,34 +124,35 @@ def render(key,body):
 </body>
 </html>
 """
-    (ROOT/(key+'.html')).write_text(page,encoding='utf-8')
+    (ROOT/(key+'.html')).write_text(page,encoding='utf-8', newline='\n')
 
 def home():
-    still=''.join(img(images['tex-'+key][0],'',True,f'class="sheet s{i}"') for i,key in enumerate(ids[:4]+['poster-12']))
-    cards=''.join(card(k) for k in ids[:5])
+    cards=[]
+    for key in featured:
+        title,cat,alt,_=projects[key]
+        first,second=sources[key]
+        image=img(images[first][0],alt,True)
+        other=images[second][0]['file']
+        cards.append(f'<a class="slide {key}" data-src="media/{other}" href="{key}.html">{image}<span class="name">{title}</span><span class="go">{arrow}</span></a>')
     return f"""
-<section class="stage" aria-label="设计作品">
-  <div class="pin">
-    <div class="intro"><h1>设计作品</h1><p>我做界面，也做品牌与包装。</p></div>
-    <div class="still" aria-hidden="true">{still}</div>
-    <div id="scene" aria-hidden="true"></div>
-  </div>
+<h1 class="sr">精选设计作品</h1>
+<section id="works" aria-label="精选作品" aria-roledescription="轮播图">
+  <canvas id="floor" aria-hidden="true"></canvas>
+  <canvas id="ribbon" aria-hidden="true"></canvas>
+  <div class="track">{''.join(cards)}</div>
 </section>
-<section id="works" class="grid selected" tabindex="-1" aria-label="精选作品">{cards}</section>
-<div class="see-all"><a href="works.html">全部作品 ↗</a></div>
-<section id="about" class="split" tabindex="-1">
-  <h2>关于我</h2>
-  <div class="bio"><p>我做界面和视觉设计。做诊易捷时，我会想，第一次用它的人，能不能一眼找到挂号入口。</p>
-  <p>做包装时，我把同样的问题放到纸盒上。拿起盒子，第一眼看见什么，翻到背面，又能读到什么。</p>
-  <div class="glyphs">{img(images['about-8'][0],'纵向排列的黑色字形')}{img(images['about-4'][0],'似水流年的横向字形')}</div></div>
-</section>
-<footer><a href="#top">回到顶部</a></footer>"""
+<p class="sr" role="status" id="current"></p>
+<dialog id="copy"><label>作品集网址<input type="url" readonly></label><button>关闭</button></dialog>"""
 
 def archive():
     buttons=''.join(f'<button data-filter="{i}" aria-pressed="{str(i==0).lower()}">{c}</button>' for i,c in enumerate(cats))
-    return f"""<header class="split listing"><h1>全部作品</h1><div class="filters" role="group" aria-label="按分类筛选">{buttons}</div></header>
-<section class="grid collection" aria-label="所有项目">{''.join(card(k) for k in ids)}</section>
-<footer><a href="#top">回到顶部</a></footer>"""
+    entries=[]
+    for key,(title,cat,alt,_) in projects.items():
+        entries.append(f'<a class="card" data-category="{cat}" data-src="media/cover-{key}.webp" href="{key}.html">{title}</a>')
+    return f"""<h1 class="sr">全部作品</h1>
+<nav class="collection" aria-label="所有项目">{''.join(entries)}</nav>
+<div class="filters" id="categories" role="group" aria-label="按分类筛选" hidden>{buttons}</div>
+<div class="preview" aria-hidden="true"></div>"""
 
 def fold(label,content,opened=False):
     return '<details'+(' open' if opened else '')+'><summary>'+label+'</summary><div class="stack">'+content+'</div></details>'
@@ -148,7 +177,8 @@ def row(k,nums,eager):
 def detail(key):
     title,cat,alt,copy=projects[key]
     title=' '.join(f'<span>{word}</span>' for word in title.split())
-    heading=f'<header class="split statement"><h1>{title}</h1><p>{copy}</p></header>'
+    meta=years.get(key,cats[cat])
+    heading=f'<header class="statement"><h1>{title}</h1><p>{copy}</p><div class="meta"><a href="works.html" aria-label="全部作品" data-list>{arrow}</a><span>{meta}</span></div></header>'
     if key in series:
         rows=series[key]
         lead=row(key,rows[0],True)
@@ -180,9 +210,22 @@ def detail(key):
     elif key=='cocon':
         lead=photo('cover-cocon',alt,True,'cocon-hero')
         rest=photo('cocon','精华详情页完整长图',False,'narrow')+fold('设计过程',photo('cocon-mood','精华详情页情绪板')+photo('cocon-goal','精华详情页设计目标'))
-    i=ids.index(key)
-    nav=f'<nav class="end" aria-label="浏览其他作品"><a href="{ids[i-1]}.html">上一个作品</a><a href="works.html" data-list>全部作品</a><a href="{ids[(i+1)%len(ids)]}.html">下一个作品</a></nav>'
-    return f'<article class="project {key}"><div class="lead">{lead}</div>{heading}<div class="stack">{rest}</div></article>{nav}'
+    sequence=featured+[slug for slug in ids if slug not in featured]
+    i=sequence.index(key)
+    prev,nxt=sequence[i-1],sequence[(i+1)%len(sequence)]
+    nav=f'<nav class="end" aria-label="浏览其他作品"><a href="{prev}.html">上一个作品</a><a href="works.html" data-list>全部作品</a><a href="{nxt}.html">下一个作品</a></nav>'
+    return f"""
+<nav class="edges" aria-label="切换作品">
+  <a class="prev" aria-label="上一个作品，{projects[prev][0]}" href="{prev}.html">{arrow}</a>
+  <a class="next" aria-label="下一个作品，{projects[nxt][0]}" href="{nxt}.html">{arrow}</a>
+</nav>
+<article class="project {key}">
+  <div class="scrollport" tabindex="0" aria-label="{projects[key][0]}作品内容">
+    <div class="case">{heading}<div class="stack"><div class="lead">{lead}</div>{rest}{nav}</div></div>
+  </div>
+  <a class="dismiss" href="index.html" aria-label="关闭项目"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></a>
+  <div class="progress" aria-hidden="true"></div>
+</article>"""
 
 render('index',home())
 render('works',archive())
